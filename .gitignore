@@ -1,0 +1,9 @@
+node_modules
+.next
+.env*
+.DS_Store
+.pdf-extract
+Kayochem.pdf
+dist
+out
+*.log
