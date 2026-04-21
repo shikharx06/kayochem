@@ -35,3 +35,122 @@ html, body {
 .wave-tint {
   background: radial-gradient(ellipse at top, rgba(122, 167, 220, 0.22), transparent 60%);
 }
+
+/* ---------- Hero motion system ---------- */
+
+@keyframes reveal-up {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+
+@keyframes reveal-in {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes kenburns {
+  0% { transform: scale(1.02) translate3d(0, 0, 0); }
+  100% { transform: scale(1.12) translate3d(-1.5%, -1%, 0); }
+}
+
+@keyframes sheen {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+@keyframes scan-down {
+  0% {
+    transform: translate3d(0, -40px, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  82% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(0, 100vh, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes drift-y {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.55; }
+}
+
+@keyframes tick-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+    letter-spacing: -0.04em;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    letter-spacing: -0.01em;
+  }
+}
+
+.anim-reveal {
+  opacity: 0;
+  animation: reveal-up 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.anim-fade {
+  opacity: 0;
+  animation: reveal-in 0.8s ease-out both;
+}
+.anim-kenburns {
+  animation: kenburns 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.anim-sheen {
+  background-size: 220% 100%;
+  animation: sheen 7s ease-in-out infinite;
+}
+.anim-scan {
+  animation: scan-down 3.4s cubic-bezier(0.6, 0, 0.2, 1) 0.35s 1 both;
+  will-change: transform, opacity;
+}
+.anim-drift {
+  animation: drift-y 7s ease-in-out infinite;
+}
+.anim-pulse {
+  animation: pulse-soft 6s ease-in-out infinite;
+}
+.anim-tick {
+  opacity: 0;
+  animation: tick-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-reveal,
+  .anim-fade,
+  .anim-kenburns,
+  .anim-sheen,
+  .anim-scan,
+  .anim-drift,
+  .anim-pulse,
+  .anim-tick {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    letter-spacing: normal !important;
+    background-position: 0 0 !important;
+  }
+}

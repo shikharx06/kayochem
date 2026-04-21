@@ -33,51 +33,121 @@ export default function Page() {
   return (
     <>
       <section className="relative isolate overflow-hidden bg-navy-deep">
-        <Image
-          src="/images/hero.jpg"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover opacity-55"
-        />
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="anim-kenburns relative h-full w-full">
+            <Image
+              src="/images/hero.jpg"
+              alt=""
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover opacity-55"
+            />
+          </div>
+        </div>
         <div className="absolute inset-0 bg-gradient-to-r from-navy-deep/95 via-navy-deep/75 to-navy/20" />
+
+        {/* blueprint scan-line — sweeps once on load */}
+        <div
+          aria-hidden
+          className="anim-scan pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-sky to-transparent"
+        />
+
+        {/* ambient engineering markers */}
+        <div
+          aria-hidden
+          className="anim-pulse pointer-events-none absolute left-[8%] top-[18%] hidden h-16 w-16 rounded-full border border-sky/30 md:block"
+        />
+        <div
+          aria-hidden
+          className="anim-drift pointer-events-none absolute right-[12%] top-[22%] hidden h-24 w-24 md:block"
+          style={{ animationDelay: "1.5s" }}
+        >
+          <div className="bg-grid-soft h-full w-full rounded-2xl opacity-25" />
+        </div>
+        <div
+          aria-hidden
+          className="anim-pulse pointer-events-none absolute bottom-[16%] right-[8%] hidden h-2 w-24 bg-gradient-to-r from-transparent via-sky/60 to-transparent md:block"
+          style={{ animationDelay: "2s" }}
+        />
+
         <div className="relative mx-auto grid max-w-6xl gap-10 px-6 py-24 md:grid-cols-[1.15fr_1fr] md:py-32">
           <div className="text-white">
-            <p className="font-display text-xs font-semibold uppercase tracking-[0.32em] text-sky">
-              Kayochem Solutions
+            <p
+              className="anim-reveal font-display text-xs font-semibold uppercase tracking-[0.32em] text-sky"
+              style={{ animationDelay: "80ms" }}
+            >
+              <span className="inline-flex items-center gap-2">
+                <span
+                  aria-hidden
+                  className="anim-pulse inline-block h-1.5 w-1.5 rounded-full bg-sky"
+                />
+                Kayochem Solutions
+              </span>
             </p>
             <h1 className="mt-5 font-display text-5xl font-extrabold leading-[1.05] md:text-6xl">
-              Built for{" "}
-              <span className="bg-gradient-to-r from-sky to-white bg-clip-text text-transparent">
-                Strength &amp; Durability
+              <span
+                className="anim-reveal block"
+                style={{ animationDelay: "180ms" }}
+              >
+                Built for
+              </span>
+              <span
+                className="anim-reveal block"
+                style={{ animationDelay: "320ms" }}
+              >
+                <span className="anim-sheen block bg-gradient-to-r from-sky via-white to-sky bg-clip-text text-transparent">
+                  Strength &amp; Durability
+                </span>
               </span>
             </h1>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-white/80 md:text-lg">
+            <p
+              className="anim-reveal mt-6 max-w-xl text-base leading-relaxed text-white/80 md:text-lg"
+              style={{ animationDelay: "480ms" }}
+            >
               High-quality construction chemicals — tile and stone adhesives,
               epoxy grouts, stone &amp; marble solutions, and waterproofing
               systems. Formulated with premium raw materials and manufactured
               under strict supervision.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div
+              className="anim-reveal mt-8 flex flex-wrap items-center gap-3"
+              style={{ animationDelay: "620ms" }}
+            >
               <Link
                 href="/catalog"
-                className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-navy shadow-lg shadow-navy-deep/30 transition hover:bg-sky hover:text-navy-deep"
+                className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-navy shadow-lg shadow-navy-deep/30 transition hover:bg-sky hover:text-navy-deep"
               >
                 Explore the catalogue
-                <span aria-hidden>→</span>
+                <span
+                  aria-hidden
+                  className="transition-transform duration-300 group-hover:translate-x-1"
+                >
+                  →
+                </span>
               </Link>
               <Link
                 href="/about"
-                className="inline-flex items-center gap-2 rounded-full border border-white/30 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
+                className="inline-flex items-center gap-2 rounded-full border border-white/30 px-6 py-3 text-sm font-semibold text-white transition hover:border-sky hover:bg-white/10"
               >
                 About Kayochem
               </Link>
             </div>
             <dl className="mt-14 grid max-w-lg grid-cols-2 gap-6 sm:grid-cols-4">
-              {stats.map((s) => (
-                <div key={s.v}>
-                  <dt className="font-display text-2xl font-extrabold text-white">
+              {stats.map((s, i) => (
+                <div
+                  key={s.v}
+                  className="anim-reveal relative pl-3"
+                  style={{ animationDelay: `${780 + i * 90}ms` }}
+                >
+                  <span
+                    aria-hidden
+                    className="absolute left-0 top-1 h-6 w-px bg-sky/60"
+                  />
+                  <dt
+                    className="anim-tick font-display text-2xl font-extrabold text-white"
+                    style={{ animationDelay: `${920 + i * 90}ms` }}
+                  >
                     {s.k}
                   </dt>
                   <dd className="mt-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/60">
@@ -89,6 +159,13 @@ export default function Page() {
           </div>
           <div className="hidden md:block" />
         </div>
+
+        {/* hairline divider easing into next section */}
+        <div
+          aria-hidden
+          className="anim-fade pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-sky/50 to-transparent"
+          style={{ animationDelay: "1200ms" }}
+        />
       </section>
 
       <section className="relative">
