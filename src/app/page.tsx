@@ -87,14 +87,14 @@ export default function Page() {
             </p>
             <h1 className="mt-5 font-display text-5xl font-extrabold leading-[1.05] md:text-6xl">
               <span
-                className="anim-reveal block"
+                className="anim-fade block [animation-duration:1.2s]"
                 style={{ animationDelay: "180ms" }}
               >
                 Built for
               </span>
               <span
-                className="anim-reveal block"
-                style={{ animationDelay: "320ms" }}
+                className="anim-fade block [animation-duration:1.4s]"
+                style={{ animationDelay: "480ms" }}
               >
                 <span className="anim-sheen block bg-gradient-to-r from-sky via-white to-sky bg-clip-text text-transparent">
                   Strength &amp; Durability
